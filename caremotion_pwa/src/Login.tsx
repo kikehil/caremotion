@@ -18,7 +18,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
     setTimeout(() => {
       setLoading(false);
       onLogin(role);
-    }, 1500);
+    }, 1200);
   };
 
   return (
@@ -26,42 +26,44 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
       <motion.div 
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="w-full max-w-md p-8 pt-10 pb-12 bg-white rounded-[40px] shadow-2xl relative"
+        className="w-full max-w-md p-8 pt-12 pb-14 bg-white rounded-[40px] shadow-2xl relative border border-slate-100"
       >
-        {/* Logo and Greeting */}
-        <div className="text-center mb-10">
-          <div className="w-20 h-20 bg-blue-600 rounded-[28px] flex items-center justify-center mx-auto mb-6 shadow-xl shadow-blue-200">
-            <LogIn size={40} color="white" />
+        {/* Logotipo */}
+        <div className="text-center mb-8">
+          <div className="flex items-center justify-center mx-auto mb-6">
+             <img src="/logo.png" alt="CareMotion Logo" className="h-20 w-auto object-contain" />
           </div>
-          <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-dark)' }}>CareMotion</h1>
-          <p style={{ color: 'var(--text-gray)', fontSize: '0.95rem', fontWeight: 500, marginTop: '4px' }}>
-            {role === 'patient' ? "Patient Monitoring Portal" : "Clinical Specialist Portal"}
+          <h1 style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-dark)', margin: 0 }}>CareMotion</h1>
+          <p style={{ color: 'var(--text-gray)', fontSize: '0.9rem', fontWeight: 500, marginTop: '4px' }}>
+            {role === 'patient' ? "Portal de Monitoreo del Paciente" : "Portal de Especialista Clínico"}
           </p>
         </div>
 
-        {/* Role Switcher */}
-        <div className="flex p-2 bg-slate-100 rounded-3xl mb-10 gap-2">
+        {/* Selector de Rol */}
+        <div className="flex p-2 bg-slate-100 rounded-3xl mb-8 gap-2">
           <button 
+            type="button"
             className={`flex-1 py-3 px-4 rounded-2xl flex items-center justify-center gap-2 transition-all font-semibold ${role === 'patient' ? 'bg-white shadow-md text-blue-600' : 'text-slate-500'}`}
             onClick={() => setRole('patient')}
           >
-            <User size={20} /> Patient
+            <User size={18} /> Paciente
           </button>
           <button 
+            type="button"
             className={`flex-1 py-3 px-4 rounded-2xl flex items-center justify-center gap-2 transition-all font-semibold ${role === 'doctor' ? 'bg-white shadow-md text-blue-600' : 'text-slate-500'}`}
             onClick={() => setRole('doctor')}
           >
-            <Stethoscope size={20} /> Doctor
+            <Stethoscope size={18} /> Médico
           </button>
         </div>
 
-        {/* Login Form */}
+        {/* Formulario de Inicio de Sesión */}
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div className="relative">
             <Mail className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
             <input 
               type="email" 
-              placeholder="Email Address" 
+              placeholder="Correo electrónico" 
               className="w-full py-5 pl-14 pr-6 rounded-2xl bg-slate-50 border-2 border-transparent focus:border-blue-500 focus:bg-white outline-none transition-all font-medium text-lg"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -73,7 +75,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
             <Lock className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
             <input 
               type="password" 
-              placeholder="Password" 
+              placeholder="Contraseña" 
               className="w-full py-5 pl-14 pr-6 rounded-2xl bg-slate-50 border-2 border-transparent focus:border-blue-500 focus:bg-white outline-none transition-all font-medium text-lg"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -103,7 +105,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
                   exit={{ opacity: 0, y: -10 }}
                   className="flex items-center gap-2"
                 >
-                  <LogIn size={24} /> Log In
+                  <LogIn size={24} /> Iniciar Sesión
                 </motion.div>
               )}
             </AnimatePresence>
@@ -111,12 +113,12 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
         </form>
 
         <div className="mt-8 text-center flex flex-col gap-3">
-          <button className="text-blue-600 font-bold hover:underline">Forgot password?</button>
-          <p className="text-slate-400 text-sm font-medium">By logging in, you agree to our <span className="text-slate-600 underline">Privacy Policy</span></p>
+          <button className="text-blue-600 font-bold hover:underline">¿Olvidaste tu contraseña?</button>
+          <p className="text-slate-400 text-xs font-medium">Al iniciar sesión, aceptas nuestra <span className="text-slate-600 underline">Política de Privacidad</span></p>
         </div>
       </motion.div>
       
-      {/* Decorative Blur Backgrounds */}
+      {/* Fondos Decorativos */}
       <div className="fixed -bottom-20 -left-20 w-80 h-80 bg-blue-100 rounded-full blur-[100px] -z-10" />
       <div className="fixed -top-20 -right-20 w-80 h-80 bg-emerald-100 rounded-full blur-[100px] -z-10" />
     </div>
